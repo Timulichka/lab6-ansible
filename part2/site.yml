@@ -1,0 +1,5 @@
+---
+# Whole part 2 in one run: 2.2 (packages), 2.3 (nginx site from the template), 2.4 (users, files)
+- import_playbook: basic.yml
+- import_playbook: playbook.yml
+- import_playbook: advanced.yml

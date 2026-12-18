@@ -1,0 +1,1 @@
+Lab 6, task 2.4: file2.txt copied by the copy module

@@ -1,0 +1,11 @@
+# SSH keys, kubeconfig and other local files never go to Git
+*.pem
+*.key
+id_*
+!id_*.md
+*.kubeconfig
+kubeconfig*
+.env
+*.retry
+.vault_pass*
+__pycache__/

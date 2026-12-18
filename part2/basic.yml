@@ -1,0 +1,37 @@
+---
+# Task 2.2: basic playbook (in task 2.3 playbook.yml is replaced by the template version,
+# this file keeps the 2.2 version so that a fresh server can be configured from scratch)
+- name: Configure web servers
+  hosts: webservers
+  become: yes
+  vars:
+    http_port: 80
+    app_name: myapp
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Install required packages
+      apt:
+        name:
+          - nginx
+          - python3
+          - git
+        state: present
+
+    - name: Start nginx
+      service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Create app directory
+      file:
+        path: /var/www/{{ app_name }}
+        state: directory
+        mode: '0755'
+        owner: www-data
+        group: www-data
